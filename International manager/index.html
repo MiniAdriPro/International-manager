@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- MENU PRINCIPAL -->
+    <section id="menuPrincipal" class="pantalla">
+        <div class="logo">IM</div>
+        <p class="subtitle">THE FOOTBALL MANAGEMENT GAME</p>
+        <h1>INTERNATIONAL<br>MANAGER</h1>
+        <p class="description">Tu fútbol. Tus clubes. Tu historia.</p>
+
+        <div class="buttons">
+            <button class="primary" onclick="mostrarPantalla('crearEntrenador')">
+                CREAR CARRERA
+            </button>
+            <button onclick="cargarCarrera()">CARGAR CARRERA</button>
+            <button onclick="continuarCarrera()">CONTINUAR CARRERA</button>
+            <button onclick="ajustes()">AJUSTES</button>
+            <button onclick="cuenta()">CUENTA</button>
+        </div>
+
+        <footer>INTERNATIONAL MANAGER · VERSIÓN 1.0</footer>
+    </section>
+
+    <!-- CREAR ENTRENADOR -->
+    <section id="crearEntrenador" class="pantalla oculta">
+        <h2>NUEVA CARRERA</h2>
+        <p class="description">Crea tu perfil de entrenador</p>
+
+        <div class="formulario">
+            <label for="nombreEntrenador">Nombre del entrenador</label>
+            <input id="nombreEntrenador" type="text"
+                   placeholder="Introduce tu nombre">
+
+            <label for="nacionalidad">Nacionalidad</label>
+            <select id="nacionalidad">
+                <option value="España">🇪🇸 España</option>
+                <option value="Portugal">🇵🇹 Portugal</option>
+                <option value="Inglaterra">🏴 Inglaterra</option>
+                <option value="Francia">🇫🇷 Francia</option>
+                <option value="Alemania">🇩🇪 Alemania</option>
+                <option value="Italia">🇮🇹 Italia</option>
+                <option value="Brasil">🇧🇷 Brasil</option>
+                <option value="Argentina">🇦🇷 Argentina</option>
+                <option value="Países Bajos">🇳🇱 Países Bajos</option>
+                <option value="Otra">Otra nacionalidad</option>
+            </select>
+
+            <button class="primary" onclick="guardarEntrenador()">
+                CONTINUAR
+            </button>
+
+            <button onclick="volverMenu()">VOLVER</button>
+        </div>
+    </section>
+
+    <!-- SELECCIONAR LIGA -->
+    <section id="seleccionarLiga" class="pantalla oculta">
+        <h2>SELECCIONAR LIGA</h2>
+        <p class="description">Elige dónde quieres comenzar tu carrera</p>
+
+        <div id="listaLigas" class="lista-ligas"></div>
+
+        <button onclick="mostrarPantalla('crearEntrenador')">
+            VOLVER
+        </button>
+    </section>
+<!-- SELECCIONAR CLUB -->
+<section id="seleccionarClub" class="pantalla oculta">
+    <h2>SELECCIONAR CLUB</h2>
+    <p id="ligaElegidaTexto" class="description">
+        Elige tu próximo destino
+    </p>
+
+    <div id="clubSeleccionado" class="description">
+        Ningún club seleccionado
+    </div>
+
+    <div id="listaClubes" class="lista-clubes"></div>
+
+    <button class="primary" onclick="confirmarClub()">
+        COMENZAR CARRERA
+    </button>
+
+    <button onclick="mostrarPantalla('seleccionarLiga')">
+        VOLVER A LAS LIGAS
+    </button>
+</section>
+    <script src="jugadores.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
+<!-- PANTALLA DE PLANTILLA -->
+<div id="pantallaPlantilla" class="pantalla oculta">
+
+    <h1 id="nombreClubPlantilla">Plantilla</h1>
+
+    <p>Jugadores del primer equipo</p>
+
+    <div id="listaJugadores"></div>
+
+    <div class="botones-plantilla">
+
+    <button onclick="mostrarPantalla('seleccionarClub')">
+        Volver a los clubes
+    </button>
+
+    <button onclick="iniciarCarrera()">
+        Comenzar carrera
+    </button>
+
+</div>
