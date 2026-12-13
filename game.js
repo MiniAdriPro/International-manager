@@ -1,4 +1,14 @@
 
+/* =====================================
+   INTERNATIONAL MANAGER
+   GAME.JS
+===================================== */
+
+
+/* =====================================
+   MENU PRINCIPAL
+===================================== */
+
 function crearCarrera() {
     mostrarPantalla("crearEntrenador");
 }
@@ -19,27 +29,43 @@ function cuenta() {
     alert("El sistema de cuentas estará disponible próximamente.");
 }
 
-// CAMBIO DE PANTALLAS
+
+/* =====================================
+   CAMBIO DE PANTALLAS
+===================================== */
+
 function mostrarPantalla(id) {
     document.querySelectorAll(".pantalla").forEach(pantalla => {
         pantalla.classList.add("oculta");
     });
 
-    document.getElementById(id).classList.remove("oculta");
+    const pantallaDestino = document.getElementById(id);
+
+    if (pantallaDestino) {
+        pantallaDestino.classList.remove("oculta");
+        window.scrollTo(0, 0);
+    }
 }
 
-// VOLVER AL MENU
 function volverMenu() {
     mostrarPantalla("menuPrincipal");
 }
 
-// DATOS DEL ENTRENADOR
+
+/* =====================================
+   DATOS DEL ENTRENADOR
+===================================== */
+
 let entrenador = {
     nombre: "",
     nacionalidad: ""
 };
 
-// GUARDAR ENTRENADOR
+
+/* =====================================
+   GUARDAR ENTRENADOR
+===================================== */
+
 function guardarEntrenador() {
     const nombre = document.getElementById("nombreEntrenador").value.trim();
     const nacionalidad = document.getElementById("nacionalidad").value;
@@ -56,7 +82,11 @@ function guardarEntrenador() {
     mostrarPantalla("seleccionarLiga");
 }
 
-// BASE DE DATOS DE LIGAS
+
+/* =====================================
+   BASE DE DATOS DE LIGAS
+===================================== */
+
 const ligas = [
     {
         nombre: "LaLiga",
@@ -96,7 +126,11 @@ const ligas = [
     }
 ];
 
-// MOSTRAR LAS LIGAS
+
+/* =====================================
+   MOSTRAR LAS LIGAS
+===================================== */
+
 function mostrarLigas() {
     const lista = document.getElementById("listaLigas");
     lista.innerHTML = "";
@@ -108,24 +142,37 @@ function mostrarLigas() {
 
         elemento.innerHTML = `
             <span class="bandera">${liga.bandera}</span>
+
             <div class="liga-info">
                 <strong>${liga.nombre}</strong>
                 <small>${liga.pais} · ${liga.division}</small>
             </div>
+
             <span class="flecha">›</span>
         `;
 
-        elemento.addEventListener("click", () => seleccionarLiga(liga));
+        elemento.addEventListener("click", () => {
+            seleccionarLiga(liga);
+        });
+
         lista.appendChild(elemento);
     });
 }
 
-// CLUB SELECCIONADO
+
+/* =====================================
+   CLUB Y LIGA SELECCIONADOS
+===================================== */
+
 let ligaActual = null;
 let clubActual = null;
 let clubesActuales = [];
 
-// SELECCIONAR UNA LIGA
+
+/* =====================================
+   SELECCIONAR UNA LIGA
+===================================== */
+
 function seleccionarLiga(liga) {
     ligaActual = liga;
     clubActual = null;
@@ -153,7 +200,11 @@ function seleccionarLiga(liga) {
     mostrarPantalla("seleccionarClub");
 }
 
-// CLUBES DE LALIGA
+
+/* =====================================
+   CLUBES DE LALIGA
+===================================== */
+
 const clubesLaLiga = [
     { nombre: "FC Barcelona", posicion: 1, iniciales: "FCB" },
     { nombre: "Real Madrid", posicion: 2, iniciales: "RMA" },
@@ -177,7 +228,11 @@ const clubesLaLiga = [
     { nombre: "Málaga CF", posicion: 20, iniciales: "MGA" }
 ];
 
-// CLUBES DE LALIGA HYPERMOTION
+
+/* =====================================
+   CLUBES DE LALIGA HYPERMOTION
+===================================== */
+
 const clubesHypermotion = [
     { nombre: "CD Castellón", posicion: 1, iniciales: "CAS" },
     { nombre: "UD Almería", posicion: 2, iniciales: "ALM" },
@@ -203,7 +258,11 @@ const clubesHypermotion = [
     { nombre: "AD Ceuta FC", posicion: 22, iniciales: "CEU" }
 ];
 
-// CLUBES DE LA PREMIER LEAGUE
+
+/* =====================================
+   CLUBES DE LA PREMIER LEAGUE
+===================================== */
+
 const clubesPremierLeague = [
     { nombre: "Arsenal", posicion: 1, iniciales: "ARS" },
     { nombre: "Manchester City", posicion: 2, iniciales: "MCI" },
@@ -227,7 +286,11 @@ const clubesPremierLeague = [
     { nombre: "Crystal Palace", posicion: 20, iniciales: "CRY" }
 ];
 
-// CLUBES DE LA SERIE A
+
+/* =====================================
+   CLUBES DE LA SERIE A
+===================================== */
+
 const clubesSerieA = [
     { nombre: "Lazio", posicion: 1, iniciales: "LAZ" },
     { nombre: "AS Roma", posicion: 2, iniciales: "ROM" },
@@ -251,7 +314,11 @@ const clubesSerieA = [
     { nombre: "Venezia", posicion: 20, iniciales: "VEN" }
 ];
 
-// CLUBES DE LA BUNDESLIGA
+
+/* =====================================
+   CLUBES DE LA BUNDESLIGA
+===================================== */
+
 const clubesBundesliga = [
     { nombre: "Borussia Dortmund", posicion: 1, iniciales: "BVB" },
     { nombre: "Bayern München", posicion: 2, iniciales: "FCB" },
@@ -273,7 +340,11 @@ const clubesBundesliga = [
     { nombre: "Borussia Mönchengladbach", posicion: 18, iniciales: "BMG" }
 ];
 
-// CLUBES DE LA LIGUE 1
+
+/* =====================================
+   CLUBES DE LA LIGUE 1
+===================================== */
+
 const clubesLigue1 = [
     { nombre: "Paris Saint-Germain", posicion: 1, iniciales: "PSG" },
     { nombre: "Olympique de Marseille", posicion: 2, iniciales: "OM" },
@@ -295,7 +366,11 @@ const clubesLigue1 = [
     { nombre: "Le Havre AC", posicion: 18, iniciales: "HAC" }
 ];
 
-// MOSTRAR LOS CLUBES
+
+/* =====================================
+   MOSTRAR LOS CLUBES
+===================================== */
+
 function mostrarClubes() {
     const lista = document.getElementById("listaClubes");
 
@@ -327,7 +402,11 @@ function mostrarClubes() {
     });
 }
 
-// SELECCIONAR CLUB
+
+/* =====================================
+   SELECCIONAR CLUB
+===================================== */
+
 function seleccionarClub(club, elemento) {
     clubActual = club;
 
@@ -341,7 +420,11 @@ function seleccionarClub(club, elemento) {
         "Club elegido: " + club.nombre;
 }
 
-// CONFIRMAR CLUB
+
+/* =====================================
+   CONFIRMAR CLUB
+===================================== */
+
 function confirmarClub() {
     if (!clubActual) {
         alert("Primero debes seleccionar un club.");
@@ -351,55 +434,479 @@ function confirmarClub() {
     mostrarPlantilla();
 }
 
-// MOSTRAR LA PLANTILLA
+
+/* =====================================
+   SISTEMA DE PLANTILLA
+===================================== */
+
+let onceInicial = [];
+let suplentesActuales = [];
+let jugadorSeleccionado = null;
+let clubConPlantillaPreparada = null;
+
+
+/* =====================================
+   CLASIFICAR POSICIONES
+===================================== */
+
+function clasificarPosicion(posicion) {
+    const pos = String(posicion || "")
+        .toUpperCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+    if (
+        pos.includes("PORTERO") ||
+        pos === "POR" ||
+        pos === "GK"
+    ) {
+        return "portero";
+    }
+
+    if (
+        pos.includes("DEFENSA") ||
+        pos.includes("LATERAL") ||
+        pos.includes("CENTRAL") ||
+        pos.includes("CARRILERO") ||
+        pos === "DFC" ||
+        pos === "DFI" ||
+        pos === "DFD" ||
+        pos === "LI" ||
+        pos === "LD"
+    ) {
+        return "defensa";
+    }
+
+    if (
+        pos.includes("CENTROCAMPISTA") ||
+        pos.includes("MEDIOCENTRO") ||
+        pos.includes("MEDIO") ||
+        pos.includes("PIVOTE") ||
+        pos.includes("INTERIOR") ||
+        pos.includes("MEDIAPUNTA") ||
+        pos === "MC" ||
+        pos === "MCD" ||
+        pos === "MCO" ||
+        pos === "MI" ||
+        pos === "MD"
+    ) {
+        return "medio";
+    }
+
+    if (
+        pos.includes("DELANTERO") ||
+        pos.includes("EXTREMO") ||
+        pos.includes("PUNTA") ||
+        pos === "DC" ||
+        pos === "SD" ||
+        pos === "EI" ||
+        pos === "ED" ||
+        pos === "ST"
+    ) {
+        return "delantero";
+    }
+
+    return "otro";
+}
+
+
+/* =====================================
+   CREAR EL ONCE INICIAL
+   FORMACION 4-3-3
+===================================== */
+
+function crearPlantillaInicial(jugadores) {
+    const grupos = {
+        portero: jugadores.filter(j => clasificarPosicion(j.posicion) === "portero"),
+        defensa: jugadores.filter(j => clasificarPosicion(j.posicion) === "defensa"),
+        medio: jugadores.filter(j => clasificarPosicion(j.posicion) === "medio"),
+        delantero: jugadores.filter(j => clasificarPosicion(j.posicion) === "delantero")
+    };
+
+    const utilizados = new Set();
+
+    function elegirJugadores(grupo, cantidad) {
+        const elegidos = grupos[grupo].slice(0, cantidad);
+
+        elegidos.forEach(jugador => utilizados.add(jugador));
+
+        return elegidos;
+    }
+
+    const porteros = elegirJugadores("portero", 1);
+    const defensas = elegirJugadores("defensa", 4);
+    const medios = elegirJugadores("medio", 3);
+    const delanteros = elegirJugadores("delantero", 3);
+
+    const titulares = [
+        delanteros,
+        medios,
+        defensas,
+        porteros
+    ];
+
+    // Si faltan jugadores de alguna posición,
+    // completamos el once con los disponibles.
+    let restantes = jugadores.filter(jugador => !utilizados.has(jugador));
+
+    for (let fila = 0; fila < titulares.length && restantes.length > 0; fila++) {
+        const objetivo = [3, 3, 4, 1][fila];
+
+        while (titulares[fila].length < objetivo && restantes.length > 0) {
+            titulares[fila].push(restantes.shift());
+        }
+    }
+
+    // Si todavía faltan jugadores, los colocamos
+    // en el centro del campo.
+    while (
+        titulares.flat().length < 11 &&
+        restantes.length > 0
+    ) {
+        titulares[1].push(restantes.shift());
+    }
+
+    onceInicial = titulares;
+
+    // Todos los jugadores que no sean titulares
+    // pasan al banquillo.
+    const jugadoresTitulares = onceInicial.flat();
+
+    suplentesActuales = jugadores.filter(
+        jugador => !jugadoresTitulares.includes(jugador)
+    );
+
+    jugadorSeleccionado = null;
+}
+
+
+/* =====================================
+   MOSTRAR LA PLANTILLA
+===================================== */
+
 function mostrarPlantilla() {
     const titulo = document.getElementById("nombreClubPlantilla");
-    const lista = document.getElementById("listaJugadores");
+    const jugadores = jugadoresPorClub &&
+        clubActual &&
+        jugadoresPorClub[clubActual.nombre];
 
     titulo.textContent = clubActual.nombre;
-    lista.innerHTML = "";
 
-    // Comprobar si el club tiene jugadores registrados
-    if (typeof jugadoresPorClub === "undefined" ||
-        !jugadoresPorClub[clubActual.nombre]) {
+    if (!jugadores || jugadores.length === 0) {
+        onceInicial = [];
+        suplentesActuales = [];
+        jugadorSeleccionado = null;
+        clubConPlantillaPreparada = clubActual.nombre;
 
-        lista.innerHTML = "<p>La plantilla de este club todavía no está disponible.</p>";
+        document.getElementById("onceInicial").innerHTML =
+            "<p>Plantilla no disponible.</p>";
+
+        document.getElementById("listaSuplentes").innerHTML = "";
+
+        document.getElementById("contadorJugadores").textContent = "0";
+
         mostrarPantalla("pantallaPlantilla");
         return;
     }
 
-    const jugadores = jugadoresPorClub[clubActual.nombre];
+    // Solo creamos el once cuando entramos por primera
+    // vez en la plantilla de ese club.
+    if (clubConPlantillaPreparada !== clubActual.nombre) {
+        crearPlantillaInicial(jugadores);
+        clubConPlantillaPreparada = clubActual.nombre;
+    }
 
-    jugadores.forEach(jugador => {
-        const elemento = document.createElement("div");
-        elemento.className = "jugador";
+    document.getElementById("formacionActual").textContent = "4-3-3";
 
-        const valorFormateado = new Intl.NumberFormat("es-ES", {
-            style: "currency",
-            currency: "EUR",
-            notation: "compact",
-            maximumFractionDigits: 1
-        }).format(jugador.valor);
+    document.getElementById("contadorJugadores").textContent =
+        jugadores.length;
 
-        elemento.innerHTML = `
-            <strong>${jugador.nombre}</strong>
-            <span>${jugador.edad} años</span>
-            <span>${jugador.nacionalidad}</span>
-            <span>${jugador.posicion}</span>
-            <span>${valorFormateado}</span>
-        `;
-
-        lista.appendChild(elemento);
-    });
+    renderizarPlantilla();
 
     mostrarPantalla("pantallaPlantilla");
 }
-// INICIAR CARRERA
+
+
+/* =====================================
+   DIBUJAR LOS JUGADORES
+===================================== */
+
+function renderizarPlantilla() {
+    const campo = document.getElementById("onceInicial");
+    const banquillo = document.getElementById("listaSuplentes");
+
+    campo.innerHTML = "";
+    banquillo.innerHTML = "";
+
+    // Dibujar las cuatro líneas del campo.
+    const nombresFilas = [
+        "DELANTEROS",
+        "CENTROCAMPISTAS",
+        "DEFENSAS",
+        "PORTERO"
+    ];
+
+    onceInicial.forEach((fila, indiceFila) => {
+        const contenedorFila = document.createElement("div");
+        contenedorFila.className = "fila-jugadores";
+
+        fila.forEach((jugador, indiceJugador) => {
+            const tarjeta = crearTarjetaJugador(
+                jugador,
+                "titular",
+                indiceFila,
+                indiceJugador
+            );
+
+            contenedorFila.appendChild(tarjeta);
+        });
+
+        campo.appendChild(contenedorFila);
+    });
+
+    // Dibujar los suplentes.
+    if (suplentesActuales.length === 0) {
+        banquillo.innerHTML =
+            '<p class="banquillo-vacio">No hay suplentes disponibles.</p>';
+    } else {
+        suplentesActuales.forEach((jugador, indice) => {
+            const tarjeta = crearTarjetaJugador(
+                jugador,
+                "suplente",
+                0,
+                indice
+            );
+
+            banquillo.appendChild(tarjeta);
+        });
+    }
+
+    actualizarMensajeCambio();
+}
+
+
+/* =====================================
+   CREAR TARJETA DE JUGADOR
+===================================== */
+
+function crearTarjetaJugador(jugador, tipo, fila, indice) {
+    const tarjeta = document.createElement("button");
+
+    tarjeta.type = "button";
+
+    tarjeta.className =
+        tipo === "titular"
+            ? "tarjeta-jugador"
+            : "tarjeta-suplente";
+
+    const seleccionado =
+        jugadorSeleccionado &&
+        jugadorSeleccionado.tipo === tipo &&
+        jugadorSeleccionado.fila === fila &&
+        jugadorSeleccionado.indice === indice;
+
+    if (seleccionado) {
+        tarjeta.classList.add("seleccionado");
+    }
+
+    if (tipo === "titular") {
+        const nombre = document.createElement("span");
+        nombre.className = "nombre-jugador";
+        nombre.textContent = jugador.nombre;
+
+        const posicion = document.createElement("span");
+        posicion.className = "posicion-jugador";
+        posicion.textContent = jugador.posicion;
+
+        tarjeta.appendChild(nombre);
+        tarjeta.appendChild(posicion);
+    } else {
+        const numero = document.createElement("span");
+        numero.className = "numero-jugador";
+        numero.textContent = indice + 1;
+
+        const datos = document.createElement("span");
+        datos.className = "datos-suplente";
+
+        const nombre = document.createElement("strong");
+        nombre.textContent = jugador.nombre;
+
+        const posicion = document.createElement("small");
+        posicion.textContent =
+            jugador.posicion + " · " + jugador.edad + " años";
+
+        datos.appendChild(nombre);
+        datos.appendChild(posicion);
+
+        tarjeta.appendChild(numero);
+        tarjeta.appendChild(datos);
+    }
+
+    tarjeta.addEventListener("click", () => {
+        seleccionarJugador(tipo, fila, indice);
+    });
+
+    return tarjeta;
+}
+
+
+/* =====================================
+   SELECCIONAR E INTERCAMBIAR JUGADORES
+===================================== */
+
+function seleccionarJugador(tipo, fila, indice) {
+    const nuevaSeleccion = {
+        tipo: tipo,
+        fila: fila,
+        indice: indice
+    };
+
+    // Si no había ningún jugador seleccionado,
+    // seleccionamos el primero.
+    if (!jugadorSeleccionado) {
+        jugadorSeleccionado = nuevaSeleccion;
+        renderizarPlantilla();
+        return;
+    }
+
+    // Si se pulsa el mismo jugador, se cancela.
+    if (
+        jugadorSeleccionado.tipo === tipo &&
+        jugadorSeleccionado.fila === fila &&
+        jugadorSeleccionado.indice === indice
+    ) {
+        jugadorSeleccionado = null;
+        renderizarPlantilla();
+        return;
+    }
+
+    // Obtener las listas correspondientes.
+    const primerGrupo =
+        jugadorSeleccionado.tipo === "titular"
+            ? onceInicial[jugadorSeleccionado.fila]
+            : suplentesActuales;
+
+    const segundoGrupo =
+        tipo === "titular"
+            ? onceInicial[fila]
+            : suplentesActuales;
+
+    const primerIndice = jugadorSeleccionado.indice;
+
+    // Intercambiar los dos jugadores.
+    const jugadorTemporal = primerGrupo[primerIndice];
+
+    primerGrupo[primerIndice] = segundoGrupo[indice];
+    segundoGrupo[indice] = jugadorTemporal;
+
+    // Limpiar selección y actualizar la pantalla.
+    jugadorSeleccionado = null;
+
+    document.getElementById("mensajeCambio").textContent =
+        "¡Cambio realizado correctamente!";
+
+    renderizarPlantilla();
+}
+
+
+/* =====================================
+   MENSAJE DE SELECCION
+===================================== */
+
+function actualizarMensajeCambio() {
+    const mensaje = document.getElementById("mensajeCambio");
+
+    if (!mensaje) return;
+
+    if (!jugadorSeleccionado) {
+        mensaje.textContent =
+            "Selecciona un jugador y después otro para intercambiarlos.";
+        return;
+    }
+
+    const grupo =
+        jugadorSeleccionado.tipo === "titular"
+            ? onceInicial[jugadorSeleccionado.fila]
+            : suplentesActuales;
+
+    const jugador = grupo[jugadorSeleccionado.indice];
+
+    mensaje.textContent =
+        "Has seleccionado a " + jugador.nombre +
+        ". Ahora selecciona al jugador que quieres cambiar.";
+}
+
+
+/* =====================================
+   INICIAR CARRERA
+===================================== */
+
 function iniciarCarrera() {
-    alert(
-        "¡Bienvenido a International Manager!\n\n" +
-        "Entrenador: " + entrenador.nombre +
-        "\nClub: " + clubActual.nombre +
-        "\nLiga: " + ligaActual.nombre
-    );
+    if (!clubActual || !ligaActual) {
+        alert("No se ha podido encontrar el club o la liga.");
+        return;
+    }
+
+    document.getElementById("clubMenuNombre").textContent =
+        clubActual.nombre;
+
+    document.getElementById("ligaMenuNombre").textContent =
+        ligaActual.nombre;
+
+    document.getElementById("nombreMiClub").textContent =
+        clubActual.nombre;
+
+    document.getElementById("escudoMiClub").textContent =
+        clubActual.iniciales;
+
+    document.getElementById("entrenadorMenuNombre").textContent =
+        entrenador.nombre;
+
+    document.getElementById("entrenadorMenuNacionalidad").textContent =
+        entrenador.nacionalidad;
+
+    mostrarPantalla("menuCarrera");
+}
+
+
+/* =====================================
+   ABRIR SECCIONES DEL MENU
+===================================== */
+
+function abrirSeccion(seccion) {
+    const titulos = {
+        partido: "PRÓXIMO PARTIDO",
+        plantilla: "PLANTILLA",
+        calendario: "CALENDARIO",
+        clasificacion: "CLASIFICACIÓN",
+        fichajes: "FICHAJES",
+        finanzas: "FINANZAS",
+        estadisticas: "ESTADÍSTICAS",
+        noticias: "NOTICIAS"
+    };
+
+    const descripciones = {
+        partido: "El sistema de partidos estará disponible próximamente.",
+        plantilla: "Aquí podrás consultar y gestionar los jugadores de tu equipo.",
+        calendario: "Aquí aparecerán todos los partidos de la temporada.",
+        clasificacion: "Aquí podrás consultar la clasificación de tu liga.",
+        fichajes: "Aquí podrás contratar y vender jugadores.",
+        finanzas: "Aquí podrás gestionar el presupuesto de tu club.",
+        estadisticas: "Aquí encontrarás las estadísticas de tu equipo y jugadores.",
+        noticias: "Aquí aparecerán las noticias de tu club y de la competición."
+    };
+
+    if (seccion === "plantilla") {
+        mostrarPlantilla();
+        return;
+    }
+
+    document.getElementById("tituloSeccion").textContent =
+        titulos[seccion] || "PRÓXIMAMENTE";
+
+    document.getElementById("descripcionSeccion").textContent =
+        descripciones[seccion] ||
+        "Esta sección estará disponible próximamente.";
+
+    mostrarPantalla("pantallaSeccion");
 }
